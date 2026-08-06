@@ -111,15 +111,11 @@ export async function POST(request: Request) {
         const user = await tx.user.create({
           data: {
             name: validation.data.name,
-            mobilePrefix: verifiedMobile.mobilePrefix,
-
+            mobile_prefix: verifiedMobile.mobilePrefix,
             mobile: verifiedMobile.mobile,
-
             classGrade: validation.data.classGrade,
-
             section: validation.data.section,
             rollNo: validation.data.rollNo,
-
             password: passwordHash,
             userType: "STUDENT",
             status: true,
@@ -134,7 +130,7 @@ export async function POST(request: Request) {
             id: true,
             uuid: true,
             name: true,
-            mobilePrefix: true,
+            mobile_prefix: true,
             mobile: true,
             classGrade: true,
             section: true,
@@ -177,7 +173,7 @@ export async function POST(request: Request) {
           id: result.user.id,
           uuid: result.user.uuid,
           name: result.user.name,
-          mobilePrefix: result.user.mobilePrefix,
+          mobilePrefix: result.user.mobile_prefix,
           mobile: maskMobile(result.user.mobile ?? ""),
           classGrade: result.user.classGrade,
           section: result.user.section,
